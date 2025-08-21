@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloneMyAgent - AI Email Assistant</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">
+                <i class="fas fa-robot me-2"></i>CloneMyAgent
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Email Assistant</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Templates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Pricing</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-secondary me-2">Sign In</button>
+                    <button class="btn btn-primary">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-5 bg-light">
+        <div class="container text-center py-4">
+            <h1 class="display-5 fw-bold mb-3">AI-Powered Email Assistant</h1>
+            <p class="lead mb-4">Create emails that sound exactly like you, using your own writing style</p>
+        </div>
+    </section>
+
+    <!-- Main App -->
+    <main class="container my-5">
+        <div class="row g-4">
+            <!-- Configuration Panel -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h2 class="card-title h4 mb-4">Configure Your Email</h2>
+                        
+                        <div class="mb-3">
+                            <label for="business-type" class="form-label">Business Type</label>
+                            <select id="business-type" class="form-select">
+                                <option value="">Select your business type</option>
+                                <option value="freelancer">Freelancer</option>
+                                <option value="ecommerce">E-commerce Store</option>
+                                <option value="service">Local Service Provider</option>
+                                <option value="creator">Content Creator</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="email-context" class="form-label">Email Context</label>
+                            <select id="email-context" class="form-select">
+                                <option value="">Select email purpose</option>
+                                <option value="response">Response to Customer</option>
+                                <option value="followup">Follow-up</option>
+                                <option value="promotion">Promotion/Offer</option>
+                                <option value="notification">Update/Notification</option>
+                                <option value="thankyou">Thank You</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Select Tone</label>
+                            <div class="tone-options row g-2">
+                                <div class="col-6 col-md-3">
+                                    <div class="tone-option text-center p-3 rounded" data-tone="friendly">
+                                        <div class="tone-icon fs-3">😊</div>
+                                        <span class="d-block mt-2 small">Friendly</span>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="tone-option text-center p-3 rounded" data-tone="professional">
+                                        <div class="tone-icon fs-3">💼</div>
+                                        <span class="d-block mt-2 small">Professional</span>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="tone-option text-center p-3 rounded" data-tone="casual">
+                                        <div class="tone-icon fs-3">👕</div>
+                                        <span class="d-block mt-2 small">Casual</span>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="tone-option text-center p-3 rounded" data-tone="match">
+                                        <div class="tone-icon fs-3">🎯</div>
+                                        <span class="d-block mt-2 small">Match My Style</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4 upload-section">
+                            <label class="form-label">Upload Your Emails for Tone Matching</label>
+                            <div class="upload-area border border-dashed rounded-3 p-4 text-center mb-3">
+                                <i class="fas fa-cloud-upload-alt fs-1 text-primary mb-3"></i>
+                                <h4 class="h5">Drag & Drop Files Here</h4>
+                                <p class="text-muted mb-3">Upload TXT files of your previous emails (max 3 files)</p>
+                                <button class="btn btn-outline-primary">Select Files</button>
+                                <input type="file" id="file-input" accept=".txt" multiple class="d-none">
+                            </div>
+                            
+                            <div class="uploaded-files" id="uploaded-files">
+                                <!-- Uploaded files will appear here -->
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="key-points" class="form-label">Key Points to Include</label>
+                            <textarea id="key-points" class="form-control" rows="3" placeholder="What should this email communicate? (e.g., discount code, meeting time, product update)"></textarea>
+                        </div>
+                        
+                        <button id="analyze-btn" class="btn btn-outline-primary w-100 mb-3">
+                            <i class="fas fa-search me-2"></i> Analyze My Writing Style
+                        </button>
+                        
+                        <div id="analysis-result" class="alert alert-info d-none">
+                            <h5 class="alert-heading">Your Writing Style Analysis</h5>
+                            <p class="mb-2">Based on your uploaded emails, we've identified your tone characteristics:</p>
+                            <div class="tone-tags mt-2">
+                                <span class="badge bg-primary me-1">Friendly</span>
+                                <span class="badge bg-primary me-1">Professional</span>
+                                <span class="badge bg-primary">Direct</span>
+                            </div>
+                        </div>
+                        
+                        <button id="generate-btn" class="btn btn-primary w-100 mt-3">
+                            Generate Email
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Output Panel -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <h2 class="card-title h4 mb-4">Your Generated Email</h2>
+                        
+                        <div class="output-content border rounded p-4 mb-4 flex-grow-1">
+                            <p class="text-center text-muted m-4">Your AI-generated email will appear here</p>
+                        </div>
+                        
+                        <div class="output-actions d-grid gap-2 d-md-flex">
+                            <button id="regenerate-btn" class="btn btn-outline-secondary flex-fill">
+                                <i class="fas fa-sync-alt me-2"></i> Regenerate
+                            </button>
+                            <button id="copy-btn" class="btn btn-outline-secondary flex-fill">
+                                <i class="fas fa-copy me-2"></i> Copy Text
+                            </button>
+                            <button id="download-btn" class="btn btn-primary flex-fill">
+                                <i class="fas fa-download me-2"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">CloneMyAgent - AI Assistant for Small Businesses</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
